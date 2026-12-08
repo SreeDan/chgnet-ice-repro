@@ -1,4 +1,14 @@
-# CHGNet 0.3.0 inference on Georgia Tech PACE ICE
+# CHGNet and MACE-MP inference on Georgia Tech PACE ICE
+
+## Research on CHGNet and MACE-MP
+
+I added MACE-MP to my CHGNet setup so I could run both models on the same structures. In Assignment 5, I checked the adapters and compared them on 24 MPtrj structures and displaced silicon. In Assignment 6, I shortened one Si–Si bond, expanded the MPtrj comparison to 200 materials, and repeated the GPU timings in both model orders.
+
+Both models finished all three experiments on ICE, and 19 tests passed. The silicon sweep has no DFT labels. Both checkpoints trained on MPtrj, so the 200-material results describe a sample from that archive. See [Results](RESEARCH_FINDINGS.md), [Assignment 5 baseline](EXPERIMENT_REPORT.md)
+
+[Setup and Slurm commands](RESEARCH_WORKFLOW.md) · [Predictions, logs, and checksums](evidence/ice-runs.zip)
+
+## Original CHGNet workflow
 
 This repo is my reproducible inference workflow for CHGNet on Georgia Tech PACE ICE / AI Makerspace.
 
@@ -51,7 +61,7 @@ Before starting, connect to the GT VPN if necessary. Follow the campus's current
 ssh YOUR_GT_USERNAME@login-ice.pace.gatech.edu
 ```
 
-On the cluster, clone the contribution branch using HTTPS (no GitHub SSH key is needed for this public repository), then run all remaining commands from the repository root:
+On the cluster, clone the repository, then run all remaining commands from the repository root:
 
 ```bash
 git clone --branch part-2-portability https://github.com/SreeDan/chgnet-ice-repro.git
@@ -264,5 +274,3 @@ After finishing, cancel unused jobs, remove the large raw archive from scratch i
 - Official CHGNet 0.3.0 checkpoint and test MAEs: https://github.com/CederGroupHub/chgnet/tree/main/chgnet/pretrained/0.3.0
 - MPtrj archived version 2: https://doi.org/10.6084/m9.figshare.23713842.v2
 - PACE ICE: https://pace.gatech.edu/ice-cluster/
-
-Review usage, citation and redistribution requirements in the CHGNet license, Figshare record, and Materials Project terms before publishing derived data.
